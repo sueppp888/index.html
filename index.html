@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>untuk wp</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    background:
+    radial-gradient(circle at top,#00ffff33,transparent),
+    linear-gradient(135deg,#050505,#111827);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+}
+
+/* background particles */
+
+.circle{
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:#00ffff55;
+    border-radius:50%;
+    animation:float 8s infinite;
+}
+
+.circle:nth-child(1){
+    left:10%;
+    top:20%;
+}
+
+.circle:nth-child(2){
+    right:15%;
+    bottom:20%;
+    animation-delay:2s;
+}
+
+.circle:nth-child(3){
+    left:50%;
+    bottom:10%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-80px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* card */
+
+.card{
+    width:90%;
+    max-width:500px;
+    padding:40px;
+    text-align:center;
+
+    background:#ffffff10;
+    backdrop-filter:blur(15px);
+
+    border:1px solid #ffffff30;
+    border-radius:25px;
+
+    box-shadow:
+    0 0 30px #00ffff55;
+
+    z-index:5;
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:10px;
+
+    color:#00ffff;
+
+    text-shadow:
+    0 0 10px cyan,
+    0 0 20px cyan;
+}
+
+.subtitle{
+    color:#ccc;
+    margin-bottom:30px;
+}
+
+#hasil{
+    min-height:80px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:22px;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    background:#00000055;
+
+    margin-bottom:30px;
+
+    transition:.4s;
+}
+
+/* button */
+
+button{
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    background:
+    linear-gradient(45deg,#00ffff,#008cff);
+
+    color:black;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 0 20px cyan;
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+
+    box-shadow:
+    0 0 40px cyan;
+}
+
+/* glitch */
+
+.glitch{
+    animation:glitch .3s;
+}
+
+@keyframes glitch{
+0%{
+transform:translate(5px);
+}
+
+50%{
+transform:translate(-5px);
+}
+
+100%{
+transform:translate(0);
+}
+}
+
+.footer{
+margin-top:25px;
+font-size:13px;
+color:#aaa;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="card">
+
+<h1>DARI ALPIN RAJIN BERIBADAH</h1>
+
+<p class="subtitle">
+untuk kita galanya di wp
+</p>
+
+<div id="hasil">
+Klik tombol untuk mulai...
+</div>
+
+<button onclick="roast()">
+PENCET WOI
+</button>
+
+<div class="footer">
+alpinn taat agama
+</div>
+
+</div>
+
+<script>
+
+const roastText = [
+    "woi meknya carek kita ni",
+    "dah dah kita main selot yo",
+    "ku tampari kita ni",
+    "bjur penengal kali",
+    "baik kita sholat",
+    "ngajiiii",
+    "tobaatt yoo ",
+    "sholat etam sholat jangan gaktu lagi"
+  
+];
+
+let index = 0;
+
+function roast(){
+
+    let box = document.getElementById("hasil");
+
+    box.classList.remove("glitch");
+    void box.offsetWidth;
+    box.classList.add("glitch");
+
+    box.innerHTML = roastText[index];
+
+    index++;
+
+    // Setelah pesan terakhir, kembali ke pesan pertama
+    if(index >= roastText.length){
+        index = 0;
+    }
+}
+
+</script>
+
+</body>
+</html>
